@@ -1,108 +1,163 @@
-# AI Job Agent
+# Job Scraper 🚀
 
-AI Job Agent is a terminal-based job search assistant that aggregates job listings from multiple platforms using natural language queries.
+CLI-based job scraping tool that aggregates job listings from Naukri and RemoteOK using natural language queries and exports results to CSV.
+
+---
 
 ## Project Overview
 
-This project enables job seekers to run a single search from the command line, fetch listings from multiple sources, deduplicate results, and export a clean CSV report. It is designed for fast prototyping and portfolio demonstration.
+This project enables job seekers to run a single search from the command line, fetch listings from multiple job platforms, deduplicate results, and export clean CSV reports for tracking and applications.
+
+Designed for:
+- Fast job discovery
+- Automation workflows
+- CLI-based productivity
+- Portfolio demonstration
+
+---
 
 ## Features
 
-- Natural language query parsing
-- Multi-source job scraping: Naukri, RemoteOK, WellFound
+- Natural language job search queries
+- Multi-source job scraping:
+  - Naukri
+  - RemoteOK
 - Automatic deduplication
-- CSV export with clickable application links for Excel
+- CSV export with clickable job links
 - Source-level statistics and reporting
 - Custom output directory support
-- Graceful error handling when a source fails
+- Graceful error handling
+- Headless browser support
+
+---
 
 ## Setup
 
+Create virtual environment:
+
 ```bash
 python -m venv .venv
-.\.venv\Scripts\activate
+```
+
+Activate environment:
+
+```bash
+# Windows
+.venv\Scripts\activate
+
+# Linux / Mac
+source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
 ```
 
-Create your environment file:
+Create environment file:
 
 ```bash
 copy .env.example .env
 ```
 
-If you want WellFound support, set `FIRECRAWL_API_KEY` in `.env`.
+---
 
 ## Usage
 
-Run a search using a natural language query:
+### Find AI/ML jobs in Hyderabad
+
+```bash
+python main.py "find AIML jobs in hyderabad"
+```
+
+### Find Python developer jobs in Bangalore
 
 ```bash
 python main.py "find python developer in bangalore"
 ```
 
-Common options:
+### Find remote backend engineer jobs
+
+```bash
+python main.py "find remote backend engineer jobs"
+```
+
+### Find data scientist jobs in Delhi with multiple pages
 
 ```bash
 python main.py "data scientist in delhi" --pages 2
-python main.py "backend engineer" --sources naukri,remoteok
-python main.py "frontend developer" --no-csv
-python main.py "product manager" --output ./my_results
 ```
+
+### Search jobs from specific sources only
+
+```bash
+python main.py "backend engineer" --sources naukri,remoteok
+
+### Find remote AI engineer jobs
+
+```bash
+python main.py "find remote AI engineer jobs"
 
 ## Output
 
-Search results are exported to the `output/` directory. Filenames are generated automatically using the job title and timestamp.
+Search results are exported to the `output/` directory as timestamped CSV files.
 
-## Architecture
-
-The project follows a modular design with clear separation between:
-
-- CLI parsing (`src/cli.py`)
-- Job orchestration (`src/job_agent.py`)
-- Scraper adapters (`src/scrapers/`)
-- Data models (`src/models/`)
-- Exporters and reporting (`src/exporters/`)
-- Query parsing utilities (`src/utils/`)
-
-## Testing
-
-Run the test suite:
+Example:
 
 ```bash
-pytest
+output/jobs_20260527_161018.csv
 ```
 
-Or execute individual validation scripts:
+---
+
+## Project Structure
 
 ```bash
-pytest tests/test_natural_language.py
-pytest tests/test_end_to_end.py
-pytest tests/test_api_key.py
+AI-JOB-AGENT/
+│
+├── config/
+├── docs/
+├── src/
+│   ├── exporters/
+│   ├── models/
+│   ├── processors/
+│   ├── scrapers/
+│   │   ├── naukri_scraper.py
+│   │   └── remoteok_scraper.py
+│   ├── utils/
+│   └── validators/
+│
+├── tests/
+├── tmp_output/
+├── main.py
+├── requirements.txt
+├── README.md
+└── .gitignore
 ```
 
-## Documentation
+---
 
-Detailed guides are available in the `docs/` directory:
+## Tech Stack
 
-- `docs/QUICK_START.md`
-- `docs/NATURAL_LANGUAGE_GUIDE.md`
-- `docs/IMPLEMENTATION_COMPLETE.md`
-- `docs/DELIVERY.md`
-- `docs/REQUIREMENTS_MET.md`
-- `docs/SYSTEM_SUMMARY.md`
+- Python
+- Playwright
+- BeautifulSoup
+- Pandas
+- Pytest
+- GitHub
 
-## Future Roadmap
+---
+## Future Improvements
 
-- Add support for more job portals
-- Add web dashboard for job tracking
-- Add scheduled search automation
-- Add richer CSV/XLSX export options
-- Add pagination and filtering enhancements
+- Streamlit dashboard
+- Resume tailoring engine
+- Gmail automation
+- AI-powered application workflows
+- Job recommendation engine
 
-## Screenshots
+---
 
-Replace this section with actual terminal output screenshots once available.
+## Author
 
-## License
-
-This project is intended for portfolio and learning purposes.
+Shashi Charan
